@@ -13,7 +13,11 @@
       "請依最新官方公告與標準更新進行評估與決策"
     ],
     "sources": "資料來源（2024–2026）：NIST、NSA、CISA、EU Commission、ENISA、IETF、ETSI、Vendor Whitepapers、Public Announcements",
-    "credit": "Concept & framework: Tom Lin"
+    "credit": "Concept & framework: Tom Lin",
+    "companion": {
+      "label": "English Field Guide（教學版）↗",
+      "url": "https://tomclin.github.io/pqc-field-guide/"
+    }
   },
   "status_legend": [
     {

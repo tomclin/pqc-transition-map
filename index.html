@@ -232,6 +232,7 @@
   footer { margin-top: 26px; border-top: 1px solid var(--hair); padding-top: 12px; font-size: 13px; color: var(--mist); line-height: 1.9; display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; }
   footer .stamp { font-weight: 700; color: var(--soft); }
   footer .credit { font-weight: 700; color: var(--teal); }
+  footer a { color: var(--teal); font-weight: 700; text-decoration: none; }
 
   #load-error { display: none; margin: 30px auto; max-width: 640px; background: var(--surface); border: 1px solid var(--hair); border-left: 4px solid var(--seal); border-radius: 0 10px 10px 0; padding: 18px; font-size: 15px; }
 
@@ -344,6 +345,7 @@
   <footer>
     <span class="stamp" id="stamp"></span>
     <span class="credit" id="foot-credit"></span>
+    <span id="foot-companion"></span>
     <span id="foot-notes"></span>
     <span id="foot-sources"></span>
   </footer>
@@ -499,6 +501,7 @@ function render(d) {
   /* footer */
   $("stamp").textContent = `src ${d.meta.src}|資訊截至 ${d.meta.info_as_of}|下次複核 ${d.meta.next_review}|last_review ${d.meta.last_review}`;
   $("foot-credit").textContent = d.meta.credit;
+  if (d.meta.companion) $("foot-companion").innerHTML = `<a href="${esc(d.meta.companion.url)}">${esc(d.meta.companion.label)}</a>`;
   $("foot-notes").textContent = d.meta.notes.join("；");
   $("foot-sources").textContent = d.meta.sources;
 }
