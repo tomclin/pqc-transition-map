@@ -15,13 +15,13 @@ const HEADER = [
   'received_at',   // 伺服器收件時間(Apps Script 端)
   'client_ts',     // 前端送出時間(ISO)
   'src',           // 資料版本戳(如 V4_2026-06)
-  'inventory', 'agility', 'pki', 'hybrid', 'hardware', 'supplychain', 'governance', // 7 維分數(1–5 或空;Tom 裁 2026-08-06:V4 為 7 維)
+  'inventory', 'datalifetime', 'agility', 'pki', 'hybrid', 'hardware', 'supplychain', 'governance', // 8 維分數(1–5 或空;V5.1 統一 8 維,Tom 裁 2026-08-06)
   'total',         // /100 合計
   'tier',          // 成熟度分級(起步/進行中/領先)
   'contact'        // 聯絡方式(選填)
 ];
 
-const DIM_IDS = ['inventory', 'agility', 'pki', 'hybrid', 'hardware', 'supplychain', 'governance'];
+const DIM_IDS = ['inventory', 'datalifetime', 'agility', 'pki', 'hybrid', 'hardware', 'supplychain', 'governance'];
 
 function doPost(e) {
   try {

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "src": "V5_2026-08",
+    "src": "V5.1_2026-08",
     "last_review": "2026-08-06",
     "title_zh": "後量子密碼學（PQC）轉型全景戰略地圖 2026",
     "title_en": "Post-Quantum Cryptography Transition Map",
@@ -635,6 +635,11 @@
         "id": "inventory",
         "zh": "加密資產盤點",
         "en": "Inventory"
+      },
+      {
+        "id": "datalifetime",
+        "zh": "資料壽命風險",
+        "en": "Data-lifetime Risk"
       },
       {
         "id": "agility",
