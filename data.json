@@ -1,0 +1,707 @@
+{
+  "meta": {
+    "src": "V5_2026-08",
+    "last_review": "2026-08-06",
+    "title_zh": "後量子密碼學（PQC）轉型全景戰略地圖 2026",
+    "title_en": "Post-Quantum Cryptography Transition Map",
+    "subtitle": "從標準到企業就緒：建立抗量子威脅的數位韌性",
+    "info_as_of": "2026-08",
+    "next_review": "2026-Q4",
+    "notes": [
+      "本圖為 2026 年 8 月整理，資訊可能持續更新",
+      "僅供教育與策略參考，非任何產品或投資建議",
+      "請依最新官方公告與標準更新進行評估與決策"
+    ],
+    "sources": "資料來源（2024–2026）：NIST、NSA、CISA、EU Commission、ENISA、IETF、ETSI、Vendor Whitepapers、Public Announcements",
+    "credit": "Concept & framework: Tom Lin"
+  },
+  "status_legend": [
+    {
+      "id": "production",
+      "zh": "已標準化/生產就緒",
+      "en": "Standardized / Production"
+    },
+    {
+      "id": "pilot",
+      "zh": "已選定/最終標準化",
+      "en": "Selected / Final Standardization"
+    },
+    {
+      "id": "research",
+      "zh": "研究/評估",
+      "en": "Research / Evaluation"
+    },
+    {
+      "id": "future",
+      "zh": "規劃/未來",
+      "en": "Planned / Future"
+    }
+  ],
+  "value_chain": {
+    "title_zh": "PQC 產業生態與價值鏈",
+    "title_en": "Who Does What",
+    "columns": [
+      {
+        "id": "standards",
+        "zh": "標準與規範",
+        "en": "Standards",
+        "groups": [
+          {
+            "items": [
+              {
+                "name": "NIST",
+                "note": "美國 NIST"
+              },
+              {
+                "name": "IETF",
+                "note": "協議標準（TLS, SSH, IPsec）"
+              },
+              {
+                "name": "ETSI",
+                "note": "歐洲電信標準"
+              },
+              {
+                "name": "ISO/IEC",
+                "note": "國際標準"
+              },
+              {
+                "name": "CNSA 2.0",
+                "note": "美國國安標準（NSA 2.0）"
+              },
+              {
+                "name": "ENISA",
+                "note": "歐盟資安機構"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "algorithms",
+        "zh": "演算法與軟體",
+        "en": "Algorithms & Libraries",
+        "groups": [
+          {
+            "label": "PQC 專業供應商",
+            "items": [
+              {
+                "name": "PQShield"
+              },
+              {
+                "name": "QuSecure"
+              },
+              {
+                "name": "ISARA"
+              },
+              {
+                "name": "evolutionQ"
+              },
+              {
+                "name": "Post-Quantum",
+                "status": "research"
+              }
+            ]
+          },
+          {
+            "label": "開源與基礎函式庫",
+            "items": [
+              {
+                "name": "OpenSSL",
+                "status": "production",
+                "note": "PQC 支援已入生產版本"
+              },
+              {
+                "name": "BoringSSL"
+              },
+              {
+                "name": "wolfSSL"
+              },
+              {
+                "name": "Open Quantum Safe (liboqs)",
+                "note": "研究與原型用、非生產級",
+                "status": "research"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hardware",
+        "zh": "硬體與信任根",
+        "en": "Hardware & Root of Trust",
+        "groups": [
+          {
+            "label": "通用處理器（CPU/SoC）",
+            "items": [
+              {
+                "name": "Intel"
+              },
+              {
+                "name": "AMD"
+              },
+              {
+                "name": "Arm"
+              }
+            ]
+          },
+          {
+            "label": "安全晶片 / HSM / TPM",
+            "items": [
+              {
+                "name": "Thales"
+              },
+              {
+                "name": "Entrust"
+              },
+              {
+                "name": "Utimaco"
+              },
+              {
+                "name": "Futurex"
+              }
+            ]
+          },
+          {
+            "label": "FPGA / 加速器",
+            "items": [
+              {
+                "name": "AMD (Xilinx)"
+              },
+              {
+                "name": "Intel (Altera)"
+              }
+            ]
+          },
+          {
+            "label": "安全元件 / 晶片供應商",
+            "items": [
+              {
+                "name": "Infineon"
+              },
+              {
+                "name": "NXP"
+              },
+              {
+                "name": "ST"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "platforms",
+        "zh": "平台與整合",
+        "en": "Platforms & Integrators",
+        "groups": [
+          {
+            "label": "雲端服務商（CSP）",
+            "items": [
+              {
+                "name": "AWS"
+              },
+              {
+                "name": "Microsoft Azure"
+              },
+              {
+                "name": "Google Cloud"
+              },
+              {
+                "name": "Cloudflare"
+              }
+            ]
+          },
+          {
+            "label": "PKI / 憑證機構（CA）",
+            "items": [
+              {
+                "name": "DigiCert"
+              },
+              {
+                "name": "Sectigo"
+              },
+              {
+                "name": "Entrust"
+              },
+              {
+                "name": "GlobalSign"
+              }
+            ]
+          },
+          {
+            "label": "整合與顧問（SI）",
+            "items": [
+              {
+                "name": "IBM"
+              },
+              {
+                "name": "Accenture"
+              },
+              {
+                "name": "Deloitte"
+              },
+              {
+                "name": "Kyndryl"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "endusers",
+        "zh": "應用與需求方",
+        "en": "End Users",
+        "groups": [
+          {
+            "items": [
+              {
+                "name": "政府/國防"
+              },
+              {
+                "name": "金融服務"
+              },
+              {
+                "name": "電信與網路"
+              },
+              {
+                "name": "醫療與健康"
+              },
+              {
+                "name": "能源與工業"
+              },
+              {
+                "name": "Web3/區塊鏈"
+              },
+              {
+                "name": "IC 設計與供應鏈"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "regulators",
+        "zh": "監管與合規",
+        "en": "Regulators",
+        "groups": [
+          {
+            "items": [
+              {
+                "name": "法規要求"
+              },
+              {
+                "name": "合規審計"
+              },
+              {
+                "name": "風險管理"
+              },
+              {
+                "name": "稽核與報告"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "timeline": {
+    "title_zh": "全球 PQC 轉型時間軸",
+    "title_en": "When",
+    "tracks": [
+      {
+        "id": "us",
+        "zh": "美國（US）"
+      },
+      {
+        "id": "eu",
+        "zh": "歐盟（EU）"
+      },
+      {
+        "id": "industry",
+        "zh": "產業/商業（Industry）"
+      }
+    ],
+    "events": [
+      {
+        "year": "2024",
+        "us": {
+          "text": "Aug NIST 發布 FIPS 203（ML-KEM）、FIPS 204（ML-DSA）、FIPS 205（SLH-DSA）"
+        },
+        "eu": {
+          "text": "EU PQC 路線圖公告（2024）"
+        },
+        "industry": {
+          "text": "主流瀏覽器與雲端開始部署 Hybrid PQC"
+        }
+      },
+      {
+        "year": "2025",
+        "us": {
+          "text": "HQC 被選為額外 KEM；FN-DSA（Falcon）標準化推進"
+        },
+        "eu": {
+          "text": "EU 成員國啟動評估與試點計畫"
+        },
+        "industry": {
+          "text": "更多雲端 CDNs 擴大 Hybrid PQC"
+        }
+      },
+      {
+        "year": "2026",
+        "us": {
+          "text": "額外數位簽章第三輪候選（9 個）選出（2026）"
+        },
+        "eu": {
+          "text": "2026 底 EU 路線圖啟動（啟動協調與投資佈局）",
+          "footnote": 1
+        },
+        "industry": {
+          "text": "PQC 產品與服務快速商業化"
+        }
+      },
+      {
+        "year": "2030",
+        "us": {
+          "text": "NSA CNSA 2.0 要求：新建系統只用後量子 PQC 演算法（2030）",
+          "footnote": 2
+        },
+        "eu": {
+          "text": "高風險系統與關鍵基礎設施必須遷移（2030）"
+        },
+        "industry": {
+          "text": "多數企業完成 Hybrid，進入 PQC 為主時代"
+        },
+        "maturity": "future"
+      },
+      {
+        "year": "2033",
+        "us": {
+          "text": "CNSA 2.0 要求：國安系統（NSS）完整遷移完成（Exclusive Deadline）",
+          "footnote": 3
+        },
+        "eu": {
+          "text": "廣泛採用 PQC（持續擴大）"
+        },
+        "industry": {
+          "text": "商用軟體預設支援 PQC（不再提供僅 RSA/ECC 選項）"
+        },
+        "maturity": "future"
+      },
+      {
+        "year": "2035",
+        "us": {
+          "text": "NIST 指引：RSA/ECC 不再被允許使用（Disallowed）"
+        },
+        "eu": {
+          "text": "全面遷移完成（2035）",
+          "footnote": 4
+        },
+        "industry": {
+          "text": "後 PQC 時代：抗量子風險成為基礎設計標配"
+        },
+        "maturity": "future"
+      }
+    ],
+    "footnotes": [
+      {
+        "id": 1,
+        "text": "註1：EU 自 2026 年起要求會員國開始規劃 PQC 遷移，實際時程由各會員國推動。"
+      },
+      {
+        "id": 2,
+        "text": "註2：美國規劃自 2030 年起，新建重要系統應避免採用傳統 RSA/ECC。"
+      },
+      {
+        "id": 3,
+        "text": "註3：2033 完成遷移的要求僅適用於美國 National Security Systems (NSS)，不代表所有聯邦資訊系統。"
+      },
+      {
+        "id": 4,
+        "text": "註4：EU 的 2035 屬於政策方向，並非所有成員國共同適用的法定截止日。"
+      }
+    ]
+  },
+  "deployment_status": {
+    "title_zh": "主要技術與服務成熟度",
+    "title_en": "Technology Maturity",
+    "items": [
+      {
+        "name": "ML-KEM",
+        "subname": "FIPS 203",
+        "status": "production",
+        "status_label": "生產就緒",
+        "note": "已被大量產品與服務採用"
+      },
+      {
+        "name": "ML-DSA",
+        "subname": "FIPS 204",
+        "status": "production",
+        "status_label": "生產就緒",
+        "note": "多數平台開始正式支援"
+      },
+      {
+        "name": "SLH-DSA",
+        "subname": "FIPS 205",
+        "status": "production",
+        "status_label": "生產就緒",
+        "note": "適合高信賴長期簽章需求"
+      },
+      {
+        "name": "HQC",
+        "subname": "額外 KEM",
+        "status": "pilot",
+        "status_label": "已選定/最終標準化",
+        "note": "2025 選定為額外 KEM"
+      },
+      {
+        "name": "FN-DSA",
+        "subname": "Falcon",
+        "status": "pilot",
+        "status_label": "已選定/最終標準化",
+        "note": "已被 NIST 選定、FIPS 標準化完成中（預期成為 FIPS 206）"
+      },
+      {
+        "name": "Additional Signatures",
+        "subname": "額外簽章",
+        "status": "research",
+        "status_label": "研究/評估",
+        "note": "第三輪候選評估中：FAEST、HAWK、MAYO、MQOM、QR-UOV、SDitH、SNOVA、SQIsign、UOV"
+      },
+      {
+        "name": "Hybrid TLS",
+        "subname": "X25519 + PQC",
+        "status": "production",
+        "status_label": "生產就緒",
+        "note": "Cloudflare、Chrome、AWS 等已上線"
+      },
+      {
+        "name": "PQC in OS & Libraries",
+        "subname": "",
+        "status": "pilot",
+        "status_label": "試點/部分部署",
+        "note": "Windows、Linux、macOS 逐步支援"
+      },
+      {
+        "name": "PQC in HSM & Chips",
+        "subname": "",
+        "status": "pilot",
+        "status_label": "試點/部分部署",
+        "note": "主要 HSM 廠商逐步導入"
+      }
+    ]
+  },
+  "journey": {
+    "title_zh": "企業 PQC 遷移旅程",
+    "title_en": "How：從現況到未來",
+    "steps": [
+      {
+        "n": 1,
+        "zh": "發現與盤點",
+        "en": "Discover",
+        "desc": "識別所有使用加密的系統與資產"
+      },
+      {
+        "n": 2,
+        "zh": "風險評估",
+        "en": "Assess",
+        "desc": "評估資料價值與量子風險等級"
+      },
+      {
+        "n": 3,
+        "zh": "優先排序",
+        "en": "Prioritize",
+        "desc": "依風險與影響制定遷移順序"
+      },
+      {
+        "n": 4,
+        "zh": "加密敏捷化",
+        "en": "Crypto Agility",
+        "desc": "先建立可抽換演算法的架構"
+      },
+      {
+        "n": 5,
+        "zh": "混合部署",
+        "en": "Hybrid",
+        "desc": "先 Hybrid PQC 降低風險"
+      },
+      {
+        "n": 6,
+        "zh": "純 PQC 部署",
+        "en": "Post-Quantum",
+        "desc": "逐步替換為純 PQC 為主的架構"
+      },
+      {
+        "n": 7,
+        "zh": "持續監控與驗證",
+        "en": "Monitor & Validate",
+        "desc": "持續測試、更新、合規與安全驗證"
+      }
+    ],
+    "core_capabilities": [
+      "Crypto Inventory",
+      "PKI 現代化",
+      "演算法敏捷性",
+      "供應鏈安全",
+      "測試驗證與合規"
+    ]
+  },
+  "lessons": {
+    "title_zh": "關鍵風險與教訓",
+    "title_en": "Lessons Learned",
+    "items": [
+      {
+        "text": "演算法風險：如 SIKE（2022）被破解，證明演算法可能一夕歸零"
+      },
+      {
+        "text": "專利與法律風險：部分演算法曾有專利爭議（例如 Kyber 歷史）"
+      },
+      {
+        "text": "實作複雜度：簽章較大、效能開銷、相容性挑戰"
+      },
+      {
+        "text": "側信道攻擊：電力、時間、電磁等攻擊需防護"
+      },
+      {
+        "text": "採用敏捷架構：不要硬編碼演算法，建立可替換架構"
+      }
+    ]
+  },
+  "decision_map": {
+    "title_zh": "決策地圖",
+    "title_en": "So What：企業必問的 5 個問題",
+    "questions": [
+      {
+        "n": 1,
+        "text": "我們的資料需要保密多久？",
+        "tag": "資料壽命"
+      },
+      {
+        "n": 2,
+        "text": "若被量子電腦破解，影響有多大？",
+        "tag": "風險"
+      },
+      {
+        "n": 3,
+        "text": "我們目前的加密資產有哪些？",
+        "tag": "盤點"
+      },
+      {
+        "n": 4,
+        "text": "要遷移到 PQC，成本與複雜度為何？",
+        "tag": "成本"
+      },
+      {
+        "n": 5,
+        "text": "如果不採取行動，時間壓力有多大？",
+        "tag": "期限"
+      }
+    ]
+  },
+  "takeaways": {
+    "title_zh": "給決策者的核心結論",
+    "title_en": "Executive Takeaways",
+    "items": [
+      {
+        "text": "現在就開始，不是等量子電腦真正威脅。"
+      },
+      {
+        "text": "最大的成本是遷移與整合，不是單一演算法。"
+      },
+      {
+        "text": "雲端與瀏覽器已開始，部署正在發生，不是未來假設。"
+      },
+      {
+        "text": "Harvest Now, Decrypt Later 已是今日現實威脅，資料壽命決定風險。"
+      },
+      {
+        "text": "投資重點是 Crypto Agility，而不是鎖定單一演算法或廠商。"
+      }
+    ]
+  },
+  "golden_question": {
+    "title_zh": "黃金問題",
+    "title_en": "The Question That Matters Most",
+    "text": "「更換加密演算法需要多少成本與時間？我們的架構是否具備足夠的敏捷性？」"
+  },
+  "scorecard": {
+    "title_zh": "企業就緒度評估",
+    "title_en": "Readiness Scorecard",
+    "instruction": "請依實際情況自評 1–5，5 為最佳",
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "dimensions": [
+      {
+        "id": "inventory",
+        "zh": "加密資產盤點",
+        "en": "Inventory"
+      },
+      {
+        "id": "agility",
+        "zh": "加密敏捷性",
+        "en": "Crypto Agility"
+      },
+      {
+        "id": "pki",
+        "zh": "PKI 現代化",
+        "en": "PKI Modernization"
+      },
+      {
+        "id": "hybrid",
+        "zh": "Hybrid 部署能力",
+        "en": "Hybrid TLS/VPN"
+      },
+      {
+        "id": "hardware",
+        "zh": "硬體/HSM 就緒度",
+        "en": "Hardware Readiness"
+      },
+      {
+        "id": "supplychain",
+        "zh": "供應鏈風險",
+        "en": "Supply Chain"
+      },
+      {
+        "id": "governance",
+        "zh": "合規與治理",
+        "en": "Governance & Compliance"
+      }
+    ],
+    "total_label": "整體就緒度",
+    "total_base": 100,
+    "tiers": [
+      {
+        "id": "starter",
+        "max": 39,
+        "zh": "起步",
+        "advice": "從步驟 1–2 開始：發現與盤點（Discover）、風險評估（Assess）——先知道自己有哪些加密資產、哪些資料活得比量子威脅久。",
+        "next_steps": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "progressing",
+        "min": 40,
+        "max": 70,
+        "zh": "進行中",
+        "advice": "推進步驟 3–5：優先排序（Prioritize）、加密敏捷化（Crypto Agility）、混合部署（Hybrid）——把盤點結果轉成遷移順序，先 Hybrid 降低風險。",
+        "next_steps": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "id": "leading",
+        "min": 71,
+        "zh": "領先",
+        "advice": "邁向步驟 6–7：純 PQC 部署（Post-Quantum）、持續監控與驗證（Monitor & Validate）——逐步替換為純 PQC 架構，持續測試與合規驗證。",
+        "next_steps": [
+          6,
+          7
+        ]
+      }
+    ]
+  }
+}

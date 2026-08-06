@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="後量子密碼學（PQC）轉型全景戰略地圖 2026">
+<meta property="og:description" content="從標準到企業就緒：建立抗量子威脅的數位韌性——互動地圖＋企業就緒度自評">
+<meta property="og:url" content="https://tomclin.github.io/pqc-transition-map/">
+<meta property="og:type" content="website">
+<title>後量子密碼學（PQC）轉型全景戰略地圖</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* ===== 設計憲法 v1.0:SPINE tokens + 本圖語意擴充（部署狀態三色系統承 V4）===== */
+  :root {
+    color-scheme: light dark;
+    --paper:   #F7F6F2;
+    --surface: #FFFFFF;
+    --ink:     #17263B;
+    --soft:    #3D4A5C;
+    --mist:    #8F99A6;
+    --teal:    #2E7D6B;
+    --seal:    #B5432E;
+    --hair:    #D9D6CE;
+    --on-accent:#FDFBF7;
+    /* 區塊色帶（V4 版式） */
+    --band:    #17263B;
+    --on-band: #FDFBF7;
+    --band-en: #A7B0C0;
+    /* 內層容器（比 surface 低半階） */
+    --well:    #FAF9F5;
+    /* 部署狀態三色（內容語意，承 V4 圖例） */
+    --ok:      #1E8E3E;
+    --ok-ink:  #1B6B34;
+    --ok-soft: #E7F2EA;
+    --warn:    #E8A000;
+    --warn-ink:#8A5E00;
+    --warn-soft:#F9F1DC;
+    --info:    #3B78D8;
+    --info-ink:#2A5CB8;
+    --info-soft:#E8EEF9;
+    --future:  #8F99A6;
+    --future-ink:#5A6478;
+    --future-soft:#ECEBE5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper:   #14181F;
+      --surface: #1C222B;
+      --ink:     #E8E5DE;
+      --soft:    #B4BCC7;
+      --mist:    #7E8894;
+      --teal:    #4FA893;
+      --seal:    #D4664F;
+      --hair:    #2A3038;
+      --on-accent:#16100E;
+      --band:    #222A36;
+      --on-band: #E8E5DE;
+      --band-en: #8F99A6;
+      --well:    #232A34;
+      --ok:      #57B87A;
+      --ok-ink:  #7CC894;
+      --ok-soft: #1E2B23;
+      --warn:    #D9A94E;
+      --warn-ink:#D9A94E;
+      --warn-soft:#2C2517;
+      --info:    #7FA9F0;
+      --info-ink:#8FB3EF;
+      --info-soft:#1C2534;
+      --future:  #7E8894;
+      --future-ink:#A6AEB8;
+      --future-soft:#252B34;
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: "Noto Sans TC", -apple-system, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  .wrap { max-width: 1480px; margin: 0 auto; padding: 24px 24px 48px; }
+
+  /* ---------- masthead ---------- */
+  header.masthead { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-end; justify-content: space-between; padding: 6px 2px 18px; }
+  .masthead h1 { font-size: 28px; font-weight: 900; line-height: 1.3; }
+  .masthead .en { font-size: 13px; font-weight: 500; color: var(--mist); margin-top: 2px; }
+  .masthead .subtitle { font-size: 16px; font-weight: 700; color: var(--teal); max-width: 340px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--surface); border: 1px solid var(--hair); border-radius: 10px; padding: 8px 14px; }
+  .legend .hint { font-size: 13px; font-weight: 500; color: var(--mist); margin-right: 2px; }
+  .legend button { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 15px; font-weight: 500; padding: 5px 14px; border-radius: 999px; border: 1px solid var(--hair); background: var(--surface); cursor: pointer; color: var(--ink); }
+  .legend button .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .legend button.active { font-weight: 700; }
+  .legend button[data-status="production"].active { color: var(--ok-ink); background: var(--ok-soft); border-color: var(--ok); }
+  .legend button[data-status="pilot"].active { color: var(--warn-ink); background: var(--warn-soft); border-color: var(--warn); }
+  .legend button[data-status="research"].active { color: var(--info-ink); background: var(--info-soft); border-color: var(--info); }
+  .legend button[data-status="future"].active { color: var(--future-ink); background: var(--future-soft); border-color: var(--future); }
+  .legend .en-tag { color: var(--mist); font-size: 13px; }
+  .dot-production { background: var(--ok); } .dot-pilot { background: var(--warn); } .dot-research { background: var(--info); } .dot-future { background: var(--future); }
+  .print-btn { font: inherit; font-size: 15px; font-weight: 700; padding: 7px 18px; border-radius: 999px; border: 1px solid var(--teal); color: var(--teal); background: var(--surface); cursor: pointer; align-self: center; }
+
+  /* ---------- section chrome ---------- */
+  section { margin-top: 20px; }
+  .band { background: var(--band); color: var(--on-band); border-radius: 10px 10px 0 0; padding: 10px 18px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .band h2 { font-size: 18px; font-weight: 700; letter-spacing: .04em; }
+  .band .en { font-size: 13px; font-weight: 500; color: var(--band-en); }
+  .panel { background: var(--surface); border: 1px solid var(--hair); border-top: none; border-radius: 0 0 10px 10px; padding: 16px; }
+
+  /* ---------- top grid ---------- */
+  .top-grid { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 20px; align-items: start; }
+  @media (max-width: 1100px) { .top-grid { grid-template-columns: 1fr; } }
+
+  .chain { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 0; }
+  @media (max-width: 900px) { .chain { grid-template-columns: repeat(2, 1fr); gap: 12px; } .chain-col { border-right: none !important; } }
+  .chain-col { padding: 0 10px; border-right: 1px dashed var(--hair); min-width: 0; }
+  .chain-col:last-child { border-right: none; }
+  .chain-col h3 { font-size: 15px; font-weight: 700; color: var(--ink); text-align: center; padding-bottom: 2px; }
+  .chain-col h3 .arrow { color: var(--mist); font-weight: 400; }
+  .chain-col .col-en { display: block; text-align: center; font-size: 13px; font-weight: 500; color: var(--mist); margin-bottom: 8px; }
+  .group { border: 1px solid var(--hair); border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; background: var(--well); }
+  .group-label { font-size: 13px; font-weight: 700; color: var(--teal); margin-bottom: 5px; border-bottom: 1px solid var(--hair); padding-bottom: 3px; }
+  .item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; padding: 3px 2px; font-size: 15px; border-radius: 6px; }
+  .item .name { font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+  .item .note { font-size: 13px; color: var(--mist); }
+  .item .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; align-self: center; }
+
+  /* ---------- timeline ---------- */
+  .tl-head { display: grid; grid-template-columns: 52px repeat(3, 1fr); gap: 6px; font-size: 13px; font-weight: 700; color: var(--ink); padding: 2px 0 8px; text-align: center; }
+  .tl-row { display: grid; grid-template-columns: 52px repeat(3, 1fr); gap: 6px; padding: 7px 0; border-top: 1px solid var(--hair); position: relative; }
+  .tl-year { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .tl-node { width: 42px; height: 42px; border-radius: 50%; background: var(--teal); color: var(--on-accent); font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .tl-row.reg .tl-node { background: var(--seal); cursor: help; }
+  .tl-cell { font-size: 13px; line-height: 1.5; background: var(--well); border: 1px solid var(--hair); border-radius: 8px; padding: 6px 8px; min-width: 0; color: var(--soft); }
+  .tl-cell sup { color: var(--seal); font-weight: 700; }
+  .tl-cell .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+  .tl-notes { border-top: 1px solid var(--hair); margin-top: 4px; padding-top: 8px; font-size: 13px; color: var(--mist); }
+  .tl-notes div { margin-bottom: 3px; }
+  .tooltip { position: absolute; z-index: 30; left: 58px; right: 4px; top: 100%; margin-top: -6px; background: var(--band); color: var(--on-band); border: 1px solid var(--hair); border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.6; box-shadow: 0 8px 24px rgba(0,0,0,.3); display: none; }
+  .tooltip .tt-title { font-weight: 700; margin-bottom: 4px; }
+  .tooltip .tt-track { margin-bottom: 3px; }
+  .tooltip .tt-fn { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.25); opacity: .9; }
+  .tl-row:hover .tooltip, .tl-row.tt-open .tooltip { display: block; }
+
+  /* ---------- deployment strip ---------- */
+  .deploy-grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 10px; }
+  @media (max-width: 1250px) { .deploy-grid { grid-template-columns: repeat(5, 1fr); } }
+  @media (max-width: 800px) { .deploy-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 520px) { .deploy-grid { grid-template-columns: repeat(2, 1fr); } }
+  .dep { border: 1px solid var(--hair); border-radius: 10px; padding: 10px 10px 12px; background: var(--surface); display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .dep .dp-name { font-weight: 700; font-size: 15px; line-height: 1.3; }
+  .dep .dp-sub { font-size: 13px; color: var(--mist); }
+  .dep .dp-status { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 2px 10px; align-self: flex-start; }
+  .dep[data-status="production"] .dp-status { color: var(--ok-ink); background: var(--ok-soft); }
+  .dep[data-status="pilot"] .dp-status { color: var(--warn-ink); background: var(--warn-soft); }
+  .dep[data-status="research"] .dp-status { color: var(--info-ink); background: var(--info-soft); }
+  .dep .dp-note { font-size: 13px; color: var(--soft); line-height: 1.5; }
+
+  [data-status].dim { opacity: .18; }
+  [data-status] { transition: opacity .15s; }
+
+  /* ---------- middle grid ---------- */
+  .mid-grid { display: grid; grid-template-columns: 1.35fr 1fr 1.1fr; gap: 20px; align-items: start; }
+  @media (max-width: 1100px) { .mid-grid { grid-template-columns: 1fr; } }
+
+  /* journey */
+  .journey { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+  @media (max-width: 1100px) { .journey { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 640px) { .journey { grid-template-columns: repeat(2, 1fr); } }
+  .step { border: 1px solid var(--hair); border-radius: 10px; padding: 10px 10px 12px; background: var(--well); min-width: 0; }
+  .step .sn { width: 24px; height: 24px; border-radius: 50%; background: var(--teal); color: var(--on-accent); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+  .step .sz { font-weight: 700; font-size: 15px; }
+  .step .se { font-size: 13px; color: var(--mist); margin-bottom: 4px; }
+  .step .sd { font-size: 13px; color: var(--soft); line-height: 1.5; }
+  .step.next-step { border-color: var(--ok); background: var(--ok-soft); box-shadow: 0 0 0 1px var(--ok); }
+  .step.next-step .sn { background: var(--ok); }
+  .caps { margin-top: 12px; font-size: 15px; color: var(--teal); font-weight: 700; }
+  .caps span { color: var(--soft); font-weight: 400; }
+
+  /* lists */
+  ul.plain { list-style: none; }
+  ul.plain li { padding: 7px 2px 7px 26px; position: relative; font-size: 15px; border-top: 1px solid var(--hair); color: var(--soft); }
+  ul.plain li:first-child { border-top: none; }
+  ul.plain li::before { content: "⚠"; position: absolute; left: 2px; color: var(--warn); }
+  ol.qs { list-style: none; counter-reset: q; }
+  ol.qs li { counter-increment: q; display: flex; gap: 10px; align-items: baseline; padding: 8px 2px; border-top: 1px solid var(--hair); font-size: 15px; }
+  ol.qs li:first-child { border-top: none; }
+  ol.qs li::before { content: counter(q); flex: none; width: 24px; height: 24px; border-radius: 6px; background: var(--band); color: var(--on-band); font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; align-self: center; }
+  ol.qs .tag { margin-left: auto; flex: none; font-size: 13px; color: var(--mist); }
+
+  /* ---------- scorecard ---------- */
+  .sc-instruction { font-size: 13px; font-weight: 500; color: var(--mist); margin-bottom: 8px; }
+  table.sc { width: 100%; border-collapse: collapse; }
+  table.sc th, table.sc td { padding: 7px 4px; border-top: 1px solid var(--hair); font-size: 15px; text-align: left; }
+  table.sc th { font-size: 13px; color: var(--mist); font-weight: 700; border-top: none; }
+  .sc-dim .en { display: block; font-size: 13px; color: var(--mist); }
+  .sc-scale { display: flex; gap: 4px; justify-content: flex-end; }
+  .sc-scale label { width: 28px; height: 28px; border: 1px solid var(--hair); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; user-select: none; background: var(--surface); }
+  .sc-scale input { display: none; }
+  .sc-scale label:has(input:checked) { background: var(--teal); border-color: var(--teal); color: var(--on-accent); font-weight: 700; }
+  .sc-total { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; padding: 14px; border-radius: 10px; background: var(--well); border: 1px solid var(--hair); flex-wrap: wrap; }
+  .sc-total .num { font-size: 28px; font-weight: 900; color: var(--ink); min-width: 86px; }
+  .sc-total .num small { font-size: 15px; color: var(--mist); font-weight: 500; }
+  .sc-tier { font-size: 15px; font-weight: 700; border-radius: 999px; padding: 3px 14px; }
+  .sc-tier.starter { background: var(--warn-soft); color: var(--warn-ink); }
+  .sc-tier.progressing { background: var(--info-soft); color: var(--info-ink); }
+  .sc-tier.leading { background: var(--ok-soft); color: var(--ok-ink); }
+  .sc-advice { flex-basis: 100%; font-size: 15px; color: var(--ink); }
+  .sc-hint { flex-basis: 100%; font-size: 13px; color: var(--mist); }
+  .sc-submit { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .sc-submit input[type="text"] { flex: 1 1 220px; font: inherit; font-size: 16px; padding: 8px 12px; border: 1px solid var(--hair); border-radius: 8px; background: var(--surface); color: var(--ink); }
+  .sc-submit button { font: inherit; font-size: 15px; font-weight: 700; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--teal); background: var(--teal); color: var(--on-accent); cursor: pointer; }
+  .sc-submit button:disabled { opacity: .45; cursor: default; }
+  .sc-submit .msg { font-size: 13px; color: var(--mist); flex-basis: 100%; }
+
+  /* ---------- takeaways + golden ---------- */
+  .bottom-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; align-items: stretch; }
+  @media (max-width: 1100px) { .bottom-grid { grid-template-columns: 1fr; } }
+  .takeaways { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  @media (max-width: 900px) { .takeaways { grid-template-columns: repeat(2, 1fr); } }
+  .tk { border: 1px solid var(--hair); border-radius: 10px; background: var(--well); padding: 12px; font-size: 15px; line-height: 1.55; color: var(--soft); min-width: 0; }
+  .golden { background: var(--surface); border: 1px solid var(--hair); border-left: 4px solid var(--seal); border-radius: 0 10px 10px 0; padding: 18px 20px; display: flex; gap: 14px; align-items: center; height: 100%; }
+  .golden .q { width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--seal); color: var(--on-accent); font-size: 22px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .golden .g-title { font-size: 13px; font-weight: 700; color: var(--seal); margin-bottom: 4px; }
+  .golden .g-text { font-size: 16px; font-weight: 700; line-height: 1.6; }
+
+  /* ---------- tbd badge ---------- */
+  .tbd-badge { display: inline-block; font-size: 13px; font-weight: 500; color: var(--warn-ink); background: var(--warn-soft); border-radius: 5px; padding: 0 6px; margin-left: 4px; white-space: nowrap; }
+
+  /* ---------- footer ---------- */
+  footer { margin-top: 26px; border-top: 1px solid var(--hair); padding-top: 12px; font-size: 13px; color: var(--mist); line-height: 1.9; display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; }
+  footer .stamp { font-weight: 700; color: var(--soft); }
+  footer .credit { font-weight: 700; color: var(--teal); }
+
+  #load-error { display: none; margin: 30px auto; max-width: 640px; background: var(--surface); border: 1px solid var(--hair); border-left: 4px solid var(--seal); border-radius: 0 10px 10px 0; padding: 18px; font-size: 15px; }
+
+  /* ---------- print（A4 紀律：白底，互動元件零洩漏）---------- */
+  @media print {
+    :root { color-scheme: only light; }
+    body { background: var(--surface); font-size: 13px; }
+    .wrap { max-width: none; padding: 0; }
+    .legend, .sc-submit, .print-btn { display: none; }
+    .dep, .group, .step, .tl-row, .tk, .golden, ul.plain li, ol.qs li, table.sc tr { break-inside: avoid; }
+    section { margin-top: 12px; }
+    .top-grid { grid-template-columns: 1.8fr 1fr; }
+    .tooltip { display: none !important; }
+    [data-status].dim { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app" style="display:none">
+  <header class="masthead">
+    <div>
+      <h1 id="t-zh"></h1>
+      <div class="en" id="t-en"></div>
+    </div>
+    <div class="subtitle" id="t-sub"></div>
+    <div class="legend" id="legend"><span class="hint">點選狀態篩選 ▸</span></div>
+    <button class="print-btn" onclick="window.print()" title="以瀏覽器列印對話框另存 PDF">列印/匯出 PDF</button>
+  </header>
+
+  <div class="top-grid">
+    <section>
+      <div class="band"><h2 id="vc-zh"></h2><span class="en" id="vc-en"></span></div>
+      <div class="panel"><div class="chain" id="chain"></div></div>
+    </section>
+
+    <section>
+      <div class="band"><h2 id="tl-zh"></h2><span class="en" id="tl-en"></span></div>
+      <div class="panel">
+        <div class="tl-head" id="tl-head"></div>
+        <div id="tl-rows"></div>
+        <div class="tl-notes" id="tl-notes"></div>
+      </div>
+    </section>
+  </div>
+
+  <section>
+    <div class="band"><h2 id="dep-zh"></h2><span class="en" id="dep-en"></span></div>
+    <div class="panel"><div class="deploy-grid" id="deploy"></div></div>
+  </section>
+
+  <section>
+    <div class="band"><h2 id="jn-zh"></h2><span class="en" id="jn-en"></span></div>
+    <div class="panel">
+      <div class="journey" id="journey"></div>
+      <div class="caps" id="caps"></div>
+    </div>
+  </section>
+
+  <div class="mid-grid">
+    <section>
+      <div class="band"><h2 id="ls-zh"></h2><span class="en" id="ls-en"></span></div>
+      <div class="panel"><ul class="plain" id="lessons"></ul></div>
+    </section>
+
+    <section>
+      <div class="band"><h2 id="dm-zh"></h2><span class="en" id="dm-en"></span></div>
+      <div class="panel"><ol class="qs" id="questions"></ol></div>
+    </section>
+
+    <section>
+      <div class="band"><h2 id="sc-zh"></h2><span class="en" id="sc-en"></span></div>
+      <div class="panel">
+        <div class="sc-instruction" id="sc-instruction"></div>
+        <table class="sc">
+          <thead><tr><th id="sc-dim-h">評估維度</th><th style="text-align:right">自評（1–5）</th></tr></thead>
+          <tbody id="sc-rows"></tbody>
+        </table>
+        <div class="sc-total">
+          <span class="num"><span id="sc-num">—</span><small> / <span id="sc-base"></span></small></span>
+          <span class="sc-tier" id="sc-tier" style="display:none"></span>
+          <span class="sc-advice" id="sc-advice"></span>
+          <span class="sc-hint" id="sc-hint"></span>
+        </div>
+        <div class="sc-submit" id="sc-submit" style="display:none">
+          <input type="text" id="sc-contact" placeholder="聯絡方式（選填，Email 或稱呼）">
+          <button id="sc-send">送出自評結果</button>
+          <span class="msg" id="sc-msg"></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="bottom-grid">
+    <section>
+      <div class="band"><h2 id="tk-zh"></h2><span class="en" id="tk-en"></span></div>
+      <div class="panel"><div class="takeaways" id="takeaways"></div></div>
+    </section>
+
+    <section>
+      <div class="golden">
+        <div class="q">?</div>
+        <div>
+          <div class="g-title" id="gq-title"></div>
+          <div class="g-text" id="gq-text"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <span class="stamp" id="stamp"></span>
+    <span class="credit" id="foot-credit"></span>
+    <span id="foot-notes"></span>
+    <span id="foot-sources"></span>
+  </footer>
+</div>
+
+<div id="load-error">
+  <strong>無法載入 data.json。</strong><br>
+  若以 <code>file://</code> 直接開啟本檔，瀏覽器會擋掉資料載入。請在專案資料夾執行
+  <code>python3 -m http.server 8000</code> 後開 <code>http://localhost:8000</code>，或部署至 GitHub Pages。
+</div>
+
+<script>
+/* ================= 設定 =================
+   Apps Script Web App URL(patch-01)：部署後貼上即可啟用「送出自評結果」。
+   URL 視為公開投遞口，可入版控；此處【禁止】任何 API key / OAuth token。 */
+const APPS_SCRIPT_URL = "";
+/* ======================================== */
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const tbdBadge = (o) => o && o.tbd ? ' <span class="tbd-badge">TBD-驗證</span>' : "";
+
+let DATA = null;
+
+fetch("data.json")
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { DATA = d; render(d); })
+  .catch(() => { $("load-error").style.display = "block"; });
+
+function render(d) {
+  $("app").style.display = "";
+  document.title = d.meta.title_zh;
+
+  /* masthead */
+  $("t-zh").textContent = d.meta.title_zh;
+  $("t-en").textContent = d.meta.title_en;
+  $("t-sub").textContent = d.meta.subtitle;
+
+  /* legend(filter) */
+  const legend = $("legend");
+  d.status_legend.forEach(s => {
+    const b = document.createElement("button");
+    b.dataset.status = s.id;
+    b.innerHTML = `<span class="dot dot-${s.id}"></span>${esc(s.zh)}<span class="en-tag">（${esc(s.en)}）</span>`;
+    b.addEventListener("click", () => toggleFilter(s.id));
+    legend.appendChild(b);
+  });
+
+  /* value chain */
+  $("vc-zh").textContent = d.value_chain.title_zh;
+  $("vc-en").textContent = d.value_chain.title_en;
+  const chain = $("chain");
+  d.value_chain.columns.forEach((col, ci) => {
+    const div = document.createElement("div");
+    div.className = "chain-col";
+    const arrow = ci < 4 ? ' <span class="arrow">▸</span>' : "";
+    div.innerHTML = `<h3>${esc(col.zh)}${arrow}</h3><span class="col-en">${esc(col.en)}</span>` +
+      col.groups.map(g =>
+        `<div class="group">` +
+        (g.label ? `<div class="group-label">${esc(g.label)}</div>` : "") +
+        g.items.map(it =>
+          `<div class="item"${it.status ? ` data-status="${it.status}"` : ""}>` +
+          (it.status ? `<span class="dot dot-${it.status}"></span>` : "") +
+          `<span class="name">${esc(it.name)}</span>` +
+          (it.note ? `<span class="note">${esc(it.note)}</span>` : "") +
+          tbdBadge(it) + `</div>`
+        ).join("") + `</div>`
+      ).join("");
+    chain.appendChild(div);
+  });
+
+  /* timeline */
+  $("tl-zh").textContent = d.timeline.title_zh;
+  $("tl-en").textContent = d.timeline.title_en;
+  $("tl-head").innerHTML = `<span></span>` + d.timeline.tracks.map(t => `<span>${esc(t.zh)}</span>`).join("");
+  const fnMap = Object.fromEntries(d.timeline.footnotes.map(f => [f.id, f]));
+  const rows = $("tl-rows");
+  d.timeline.events.forEach(ev => {
+    const cells = d.timeline.tracks.map(t => ev[t.id]);
+    const hasFn = cells.some(c => c && c.footnote);
+    const row = document.createElement("div");
+    row.className = "tl-row" + (hasFn ? " reg" : "");
+    row.innerHTML =
+      `<div class="tl-year"><div class="tl-node">${esc(ev.year)}</div></div>` +
+      d.timeline.tracks.map(t => {
+        const c = ev[t.id] || {};
+        const mat = ev.maturity ? ` data-status="${ev.maturity}"` : "";
+        const matDot = ev.maturity ? `<span class="dot dot-${ev.maturity}"></span>` : "";
+        return `<div class="tl-cell"${mat}>${matDot}${esc(c.text)}${c.footnote ? `<sup>*註${c.footnote}</sup>` : ""}${tbdBadge(c)}</div>`;
+      }).join("");
+    if (hasFn) {
+      const tt = document.createElement("div");
+      tt.className = "tooltip";
+      tt.innerHTML = `<div class="tt-title">${esc(ev.year)} 法規事件全文</div>` +
+        d.timeline.tracks.map(t => {
+          const c = ev[t.id] || {};
+          return `<div class="tt-track"><strong>${esc(t.zh)}：</strong>${esc(c.text)}</div>`;
+        }).join("") +
+        [...new Set(cells.filter(c => c && c.footnote).map(c => c.footnote))]
+          .map(id => `<div class="tt-fn">${esc(fnMap[id]?.text)}</div>`).join("");
+      row.appendChild(tt);
+      row.querySelector(".tl-node").addEventListener("click", () => row.classList.toggle("tt-open"));
+    }
+    rows.appendChild(row);
+  });
+  $("tl-notes").innerHTML = d.timeline.footnotes.map(f => `<div>${esc(f.text)}${tbdBadge(f)}</div>`).join("");
+
+  /* deployment status */
+  $("dep-zh").textContent = d.deployment_status.title_zh;
+  $("dep-en").textContent = d.deployment_status.title_en;
+  $("deploy").innerHTML = d.deployment_status.items.map(it =>
+    `<div class="dep" data-status="${it.status}">` +
+    `<div class="dp-name">${esc(it.name)}</div>` +
+    (it.subname ? `<div class="dp-sub">（${esc(it.subname)}）</div>` : "") +
+    `<span class="dp-status"><span class="dot dot-${it.status}"></span>${esc(it.status_label)}</span>` +
+    `<div class="dp-note">${esc(it.note)}${tbdBadge(it)}</div></div>`
+  ).join("");
+
+  /* journey */
+  $("jn-zh").textContent = d.journey.title_zh;
+  $("jn-en").textContent = d.journey.title_en;
+  $("journey").innerHTML = d.journey.steps.map(s =>
+    `<div class="step" data-step="${s.n}"><div class="sn">${s.n}</div>` +
+    `<div class="sz">${esc(s.zh)}</div><div class="se">${esc(s.en)}</div>` +
+    `<div class="sd">${esc(s.desc)}${tbdBadge(s)}</div></div>`
+  ).join("");
+  $("caps").innerHTML = `核心能力：<span>${d.journey.core_capabilities.map(esc).join(" · ")}</span>`;
+
+  /* lessons */
+  $("ls-zh").textContent = d.lessons.title_zh;
+  $("ls-en").textContent = d.lessons.title_en;
+  $("lessons").innerHTML = d.lessons.items.map(it => `<li>${esc(it.text)}${tbdBadge(it)}</li>`).join("");
+
+  /* decision map */
+  $("dm-zh").textContent = d.decision_map.title_zh;
+  $("dm-en").textContent = d.decision_map.title_en;
+  $("questions").innerHTML = d.decision_map.questions.map(q =>
+    `<li><span>${esc(q.text)}</span><span class="tag">（${esc(q.tag)}）</span></li>`
+  ).join("");
+
+  /* scorecard */
+  renderScorecard(d.scorecard);
+
+  /* takeaways */
+  $("tk-zh").textContent = d.takeaways.title_zh;
+  $("tk-en").textContent = d.takeaways.title_en;
+  $("takeaways").innerHTML = d.takeaways.items.map(it => `<div class="tk">${esc(it.text)}${tbdBadge(it)}</div>`).join("");
+
+  /* golden question */
+  $("gq-title").textContent = `${d.golden_question.title_zh}（${d.golden_question.title_en}）`;
+  $("gq-text").textContent = d.golden_question.text;
+
+  /* footer */
+  $("stamp").textContent = `src ${d.meta.src}|資訊截至 ${d.meta.info_as_of}|下次複核 ${d.meta.next_review}|last_review ${d.meta.last_review}`;
+  $("foot-credit").textContent = d.meta.credit;
+  $("foot-notes").textContent = d.meta.notes.join("；");
+  $("foot-sources").textContent = d.meta.sources;
+}
+
+/* ---------- status filter ---------- */
+let activeFilter = null;
+function toggleFilter(id) {
+  activeFilter = activeFilter === id ? null : id;
+  document.querySelectorAll(".legend button").forEach(b =>
+    b.classList.toggle("active", b.dataset.status === activeFilter));
+  document.querySelectorAll("[data-status]").forEach(el => {
+    if (el.tagName === "BUTTON") return;
+    el.classList.toggle("dim", !!activeFilter && el.dataset.status !== activeFilter);
+  });
+}
+
+/* ---------- scorecard（純前端計算；提交為選填，patch-01）---------- */
+function renderScorecard(sc) {
+  $("sc-zh").textContent = sc.title_zh;
+  $("sc-en").textContent = sc.title_en;
+  $("sc-instruction").textContent = sc.instruction;
+  $("sc-base").textContent = sc.total_base;
+  const rows = $("sc-rows");
+  rows.innerHTML = sc.dimensions.map(dim => {
+    const scale = [];
+    for (let v = sc.scale.min; v <= sc.scale.max; v++) {
+      scale.push(`<label><input type="radio" name="dim-${dim.id}" value="${v}">${v}</label>`);
+    }
+    return `<tr><td class="sc-dim">${esc(dim.zh)}${tbdBadge(dim)}<span class="en">${esc(dim.en)}</span></td>` +
+      `<td><div class="sc-scale">${scale.join("")}</div></td></tr>`;
+  }).join("");
+  rows.addEventListener("change", () => updateScore(sc));
+  if (APPS_SCRIPT_URL) {
+    $("sc-submit").style.display = "";
+    $("sc-send").addEventListener("click", () => submitScore(sc));
+  }
+}
+
+function collectScores(sc) {
+  const scores = {};
+  sc.dimensions.forEach(dim => {
+    const v = document.querySelector(`input[name="dim-${dim.id}"]:checked`);
+    scores[dim.id] = v ? Number(v.value) : null;
+  });
+  return scores;
+}
+
+function updateScore(sc) {
+  const scores = collectScores(sc);
+  const answered = Object.values(scores).filter(v => v !== null);
+  const n = answered.length;
+  if (!n) return null;
+  const sum = answered.reduce((a, b) => a + b, 0);
+  const total = Math.round(sum / (n * sc.scale.max) * sc.total_base);
+  $("sc-num").textContent = total;
+  const tier = sc.tiers.find(t => (t.min == null || total >= t.min) && (t.max == null || total <= t.max));
+  const tierEl = $("sc-tier");
+  tierEl.style.display = "";
+  tierEl.className = `sc-tier ${tier.id}`;
+  tierEl.textContent = tier.zh;
+  $("sc-advice").textContent = tier.advice;
+  $("sc-hint").textContent = n < sc.dimensions.length
+    ? `已填 ${n}/${sc.dimensions.length} 維度，分數以已填維度換算 /${sc.total_base}；全部填完更準確。`
+    : "";
+  document.querySelectorAll(".step").forEach(el =>
+    el.classList.toggle("next-step", tier.next_steps.includes(Number(el.dataset.step))));
+  return { scores, total, tier };
+}
+
+/* POST 以 text/plain 規避 preflight（Apps Script 標準作法）；失敗不阻斷本地結果 */
+function submitScore(sc) {
+  const result = updateScore(sc);
+  const msg = $("sc-msg");
+  if (!result) { msg.textContent = "請先完成至少一個維度的自評。"; return; }
+  const btn = $("sc-send");
+  btn.disabled = true;
+  msg.textContent = "送出中……（不影響本頁顯示的結果）";
+  fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      timestamp: new Date().toISOString(),
+      src: DATA.meta.src,
+      scores: result.scores,
+      total: result.total,
+      tier: result.tier.zh,
+      contact: $("sc-contact").value.trim() || null
+    })
+  })
+    .then(r => { msg.textContent = r.ok ? "已送出，謝謝。" : "送出未確認（結果仍以本頁顯示為準）。"; })
+    .catch(() => { msg.textContent = "送出失敗（不影響你在本頁看到的分數與建議）。"; })
+    .finally(() => { btn.disabled = false; });
+}
+</script>
+</body>
+</html>
