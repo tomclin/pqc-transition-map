@@ -1,11 +1,11 @@
 {
   "meta": {
-    "src": "V5.2_2026-12",
-    "last_review": "2026-12-13",
+    "src": "V5.3_2026-12",
+    "last_review": "2026-12-14",
     "title_zh": "後量子密碼學（PQC）轉型全景戰略地圖 2026",
     "title_en": "Post-Quantum Cryptography Transition Map",
     "subtitle": "從標準到企業就緒：建立抗量子威脅的數位韌性",
-    "info_as_of": "2026-12-13",
+    "info_as_of": "2026-12-14",
     "next_review": "2027-Q1",
     "notes": [
       "本圖以 2026 年 8 月版為底稿；美歐時程於 2026 年 12 月 13 日複核。NIST 12/3 預告新版淘汰時程，本版不將預告當作新截止日。",
@@ -468,7 +468,7 @@
         "subname": "額外簽章",
         "status": "research",
         "status_label": "研究/評估",
-        "note": "第三輪候選評估中：FAEST、HAWK、MAYO、MQOM、QR-UOV、SDitH、SNOVA、SQIsign、UOV"
+        "note": "2026 年 5 月公布 9 個第三輪候選；HAWK 團隊已退出。其餘候選：FAEST、MAYO、MQOM、QR-UOV、SDitH、SNOVA、SQIsign、UOV"
       },
       {
         "name": "Hybrid TLS",

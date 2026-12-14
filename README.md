@@ -7,7 +7,7 @@
 
 ```
 index.html      ← 主產品（模板，不含任何事實）
-data.json       ← 唯一母版／事實層（src: V5.2_2026-12）★ 改事實只改這個檔
+data.json       ← 唯一母版／事實層（src: V5.3_2026-12）★ 改事實只改這個檔
 apps_script/    ← doPost.gs 範本（選填的自評結果回收後端）
 CHECKSUMS.txt   ← SHA-256（index.html／data.json／doPost.gs）
 ```
@@ -19,7 +19,7 @@ CHECKSUMS.txt   ← SHA-256（index.html／data.json／doPost.gs）
 - 改事實＝改 `data.json` 一檔 → HTML／PDF／PNG 三種輸出自動再生。
 - 事實變動即升版：`meta.src` 改為 `V5.x_YYYY-MM`；頁尾版本戳自動渲染。
 - 每次複核更新 `meta.last_review`。
-- 版本沿革：`V4_2026-06`（原始圖）→ `V5_2026-08`（成熟度本體論：四態圖例 Technology Maturity、FIPS 206 預期、第三輪九候選、時間軸規劃態）→ `V5.1_2026-08`（Scorecard 統一 8 維：新增「資料壽命風險（Data-lifetime Risk）」，與英文教學版對齊）→ `V5.2_2026-12`（2026-12-13 美歐時程複核：NIST IR 8547 定稿、歐盟協調路線圖分級目標、NSA CNSA 2.0 獨立軌；NIST 12/3 預告不當作截止日）。
+- 版本沿革：`V4_2026-06`（原始圖）→ `V5_2026-08`（成熟度本體論：四態圖例 Technology Maturity、FIPS 206 預期、第三輪九候選、時間軸規劃態）→ `V5.1_2026-08`（Scorecard 統一 8 維：新增「資料壽命風險（Data-lifetime Risk）」，與英文教學版對齊）→ `V5.2_2026-12`（2026-12-13 美歐時程複核：NIST IR 8547 定稿、歐盟協調路線圖分級目標、NSA CNSA 2.0 獨立軌；NIST 12/3 預告不當作截止日）→ `V5.3_2026-12`（2026-12-14 勘誤：額外簽章第三輪 HAWK 由提交團隊退出，其餘 8 個候選照列；5 月九個晉級的歷史敘述保留）。
 
 ### 複核 SOP（下次：2027-Q1）
 1. 活點清單：**FN-DSA／FIPS 206 定案、HQC FIPS 發布、額外簽章第三輪進展**——有變動就改 `data.json` 對應項。
